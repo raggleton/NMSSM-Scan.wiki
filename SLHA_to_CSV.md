@@ -81,7 +81,7 @@ To run this on HTCondor, use [submit_analysis_condor_new.py](../blob/master/subm
 All you need to do is:
 
 ```
-./submit_analysis_condor_new.py <job_dir_1> <jobs_dir_2> ...
+./submit_analysis_condor_new.py <job dir1> <job dir2> ...
 ```
 
-where <job_dir> is the name of a job directory as created by `submit_scan_condor_new.py` (hence why it creates those dirs).
+where `<job dir>` is the name of a job directory as created by `submit_scan_condor_new.py` (hence why it creates those dirs). **NOTE** you should only use the base directory name (`jobs_X_Y`), **not** the full path.
