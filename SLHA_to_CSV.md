@@ -12,7 +12,7 @@ Note that this will output several CSV files for each set of input files:
 
 ##Running conversion program locally
 
-[analyse_scans.py](analyse_scans.py) is the script used to run the conversion jobs.
+[analyse_scans.py](../blob/master/analyse_scans.py) is the script used to run the conversion jobs.
 
 Usage:
 
@@ -26,9 +26,9 @@ and for help/other options:
 ./analyse_scans.py -h
 ```
 
-This script pulls values from certain fields, which are defined in several files: [NMSSMToolsFields.py](NMSSMToolsFields.py), and [HiggsBoundsSignalsFields.py](HiggsBoundsSignalsFields.py).
+This script pulls values from certain fields, which are defined in several files: [NMSSMToolsFields.py](../blob/master/NMSSMToolsFields.py), and [HiggsBoundsSignalsFields.py](../blob/master/HiggsBoundsSignalsFields.py).
 
-([NMSSMCalcFields.py](NMSSMCalcFields.py), [SuperIsoFields.py](SuperIsoFields.py) also exist but are not populated).
+([NMSSMCalcFields.py](../blob/master/NMSSMCalcFields.py), [SuperIsoFields.py](../blob/master/SuperIsoFields.py) also exist but are not populated).
 
 Each value you want to extract is stored in a `Field` object.
 For example, to capture the value of tan(beta) from this line in the SLHA file:
@@ -77,4 +77,4 @@ Note the use of "one or more spaces" rather than "5 spaces" - this is because we
 
 ##Running conversion program on HTCondor
 
-To run this on HTCondor, use [submit_analysis_condor_new.py](submit_analysis_condor_new.py).
+To run this on HTCondor, use [submit_analysis_condor_new.py](../blob/master/submit_analysis_condor_new.py).

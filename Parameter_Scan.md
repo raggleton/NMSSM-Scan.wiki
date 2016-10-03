@@ -126,9 +126,9 @@ hdfs dfs -copyFromLocal HiggsSignals-*.tar.gz /user/${LOGNAME}/NMSSM-Scan/zips/
 Do by running [NMSSMScan.py](NMSSMScan.py).
 This requires:
 
-- An input card template (e.g. [Proto_files/inp_PROTO.dat](Proto_files/inp_PROTO.dat))
+- An input card template (e.g. [Proto_files/inp_PROTO.dat](../blob/master/Proto_files/inp_PROTO.dat))
 
-- A JSON file with parameters to scan over and their ranges (e.g. [paramRange_smallMa1.json](paramRange_smallMa1.json))
+- A JSON file with parameters to scan over and their ranges (e.g. [paramRange_smallMa1.json](../blob/master/paramRange_smallMa1.json))
 
 - The location of the `NMSSMTools` directory
 
@@ -138,7 +138,7 @@ See help with `./NMSSMScan.py -h`.
 
 ##Running scan program on HTCondor
 
-Do by running [submit_scan_condor_new.py](submit_scan_condor_new.py).
+Do by running [submit_scan_condor_new.py](../blob/master/submit_scan_condor_new.py).
 NB make sure you are **not** in a `conda` environment.
 You will need to set several variables:
 
@@ -155,7 +155,7 @@ The defaults should be pretty sensible.
 
 Note that running this will create a local directory, `jobs_{JOB_DESC}`. [**WHY**]
 
-The controlling script run on HTCondor is [HTCondor/runScan_condor.sh](../HTCondor/runScan_condor.sh).
+The controlling script run on HTCondor is [HTCondor/runScan_condor.sh](../blob/master/HTCondor/runScan_condor.sh).
 In it, you should change:
 
 - Which additional programs to run (e.g. `doHiggsBounds`)

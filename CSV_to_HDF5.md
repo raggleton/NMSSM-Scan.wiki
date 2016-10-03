@@ -50,7 +50,7 @@ For reference:
 ##Create environment
 
 The great thing about `conda` is that it is easy to specify the exact packages and their version to reproduce an environment.
-These are specified in [conda_scans.yml](https://github.com/raggleton/NMSSM-Scan/blob/master/conda_scans.yml).
+These are specified in [conda_scans.yml](../blob/master/conda_scans.yml).
 
 All you need to do is:
 
