@@ -72,7 +72,7 @@ Quick help:
 
 **Save environment packages to yaml**: `./conda_freeze.sh`
 
-##Running the CSV -> HDF5 script
+##Running the CSV -> HDF5 script locally
 
 First, activate your new environment:
 
@@ -82,3 +82,23 @@ source activate scans
 
 Notice your prompt now has `[scans]` preprended to it.
 
+The script that performs the conversion is [iPython/make_hdf5.py](../blob/master/iPython/make_hdf5.py).
+To run it locally, do:
+
+```
+./make_hdf5.py <output filename> <input dir1> <input dir2> ...
+```
+
+where `<input_dir>` is a dir with CSV files produced by analyse_scans.py.
+
+**WARNING**: this can use **A LOT OF RAM AND CPU** - many GB for a standard ~1M point scan.
+It also produces an output file of several GB. So unless you are testing on a small number of points, you should run on HTCondor.
+
+##Running the CSV -> HDF5 script on HTCondor
+
+```
+./submit_make_hdf5_condor_new.py <job dir1> <job dir2>
+```
+
+where `<job dir>` is the name of a job dir produced in the first step.
+**NOTE** you should only use the base directory name (`jobs_X_Y`), **not** the full path
