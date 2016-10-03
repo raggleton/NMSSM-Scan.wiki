@@ -78,3 +78,10 @@ Note the use of "one or more spaces" rather than "5 spaces" - this is because we
 ##Running conversion program on HTCondor
 
 To run this on HTCondor, use [submit_analysis_condor_new.py](../blob/master/submit_analysis_condor_new.py).
+All you need to do is:
+
+```
+./submit_analysis_condor_new.py <job_dir_1> <jobs_dir_2> ...
+```
+
+where <job_dir> is the name of a job directory as created by `submit_scan_condor_new.py` (hence why it creates those dirs).

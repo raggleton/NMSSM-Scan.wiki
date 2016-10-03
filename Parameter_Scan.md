@@ -158,7 +158,7 @@ You will need to set several variables:
 There are also settings for output directory HDFS, and job log directory on `/storage`.
 The defaults should be pretty sensible.
 
-Note that running this will create a local directory, `jobs_{JOB_DESC}`. [**WHY**]
+Note that running this will create a local directory, `jobs_{JOB_DESC}`. This makes future analysis steps easier.
 
 The controlling script run on HTCondor is [HTCondor/runScan_condor.sh](../blob/master/HTCondor/runScan_condor.sh).
 In it, you should change:
