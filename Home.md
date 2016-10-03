@@ -5,13 +5,13 @@ Originally based on Daniele Barducci's code.
 
 There are 4 parts to running this code:
 
-1) [parameter point scan](Parameter_Scan.md)
+1) [[parameter point scan|Parameter_Scan]]
 
-2) [converting spectrum files (SLHA) into CSV](SLHA_to_CSV.md)
+2) converting spectrum files (SLHA) into CSV
 
-3) [converting CSV into HDF5 binary files](CSV_to_HDF5.md)
+3) converting CSV into HDF5 binary files
 
-4) [use the HDF5 binaries to make lots of interesting plots](Using_HDF5.md)
+4) use the HDF5 binaries to make lots of interesting plots
 
 Steps 1, 2, and 3 are done on HTCondor (but can also be done locally if desired).
 Step 4 is done locally (although watch this space for doing it on Soolin Mk2...).
