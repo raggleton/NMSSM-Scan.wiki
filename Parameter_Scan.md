@@ -123,7 +123,7 @@ hdfs dfs -copyFromLocal HiggsSignals-*.tar.gz /user/${LOGNAME}/NMSSM-Scan/zips/
 
 ##Running scan program locally
 
-Do by running [NMSSMScan.py](NMSSMScan.py).
+Do by running [NMSSMScan.py](../blob/master/NMSSMScan.py).
 This requires:
 
 - An input card template (e.g. [Proto_files/inp_PROTO.dat](../blob/master/Proto_files/inp_PROTO.dat))
