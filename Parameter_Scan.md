@@ -136,6 +136,11 @@ It can also accept arguments for number of points to run over, output directory 
 Specifying the latter will run those programs.
 See help with `./NMSSMScan.py -h`.
 
+The JSON file works as follows: each entry is a `{key: dict}`. The key (e.g. `KAPPA`) defines which line is changed in the card template, by searching for a line with a comment matching that word.
+The dict has two values: `min` and `max`. These determine the lower and upper limits of a uniform random number generator, from which a value is taken for the parameter, for each point in the scan.
+Of course, setting these to be the same fixes that value (or you can remove it from the JSON file altogether.)
+Finally, note that any keys starting with an underscore are assumed to be comments and will not be used.
+
 ##Running scan program on HTCondor
 
 Do by running [submit_scan_condor_new.py](../blob/master/submit_scan_condor_new.py).
