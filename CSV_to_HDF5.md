@@ -50,9 +50,9 @@ For reference:
 ##Create environment
 
 The great thing about `conda` is that it is easy to specify the exact packages and their version to reproduce an environment.
-These are specified in []().
+These are specified in [conda_scans.yml](conda_scans.yml).
 
-So all you need to do is:
+All you need to do is:
 
 ```
 conda create --name scans --file conda_pandas.txt
@@ -68,6 +68,9 @@ Quick help:
 
 **Leave/deactivate an environment**: `source deactivate`
 
+**Update packages**: `conda update <package>` or `conda update -all` for all packages
+
+**Save environment packages to yaml**: `./conda_freeze.sh`
 
 ##Running the CSV -> HDF5 script
 
