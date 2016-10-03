@@ -22,7 +22,7 @@ We convert them to CSV files, which are human readable but very portable.
 The CSV files are converted to an HDF5 binary so that a) the memory footprint is lower when analysing a large number of points, b) it is faster and easier to load a single HDF5 file than iterate over a large number of CSVs.
 Of course, this may change in future due to time/memory/experience.
 
-Plotting is done using the `pandas` (which can read HDF5 files) + `matplotlib` packages, in jupyter workbooks.
+Plotting is done using the `pandas` (which can read HDF5 files) + `matplotlib` packages, in jupyter notebooks.
 Although this does not bring the benefit of a proper editor/IDE, it is *very* good for exploratory analysis, and allows mixing markdown, latex, and code to produce a modern "notebook".
 It also allows easy and quick conversion to a PDF document (or other formats) to show off results.
 

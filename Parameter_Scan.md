@@ -33,13 +33,12 @@ Test it compiled successfully:
 ```
 
 To run on HTCondor, we put it on HDFS to be used later.
-To do this (assuming you're in the NT dir:
+To do this (assuming you're in the NT dir):
 
 ```
 cd ..
-mkdir -p /hdfs/user/${LOGNAME}/NMSSM-Scan/zips/
-tar cvzf
-cp
+hdfs dfs -mkdir -p /user/${LOGNAME}/NMSSM-Scan/zips/
+hdfs dfs -copyFromLocal NMSSMTools_*.tgz /user/${LOGNAME}/NMSSM-Scan/zips/
 ```
 
 ##htcondenser
@@ -73,25 +72,54 @@ should return `~/htcondenser/htcondenser/exe/DAGstatus.py`
 
 ##HiggsBounds
 
-- Extract with `tar xvzf`
+- Extract with `tar xvzf HiggsBounds-*.tar.gz`
 
-- Compile by doing
+- Compile locally by doing
 
 ```
+cd HiggsBounds-*
+./configure
+make
+```
+- Test it compiled correctly:
+
+```
+./HiggsBounds LandH part 3 1 'example_data/HB_randomtest50points_'
 ```
 
 - Zip back up
+
+- Transfer the zip to HDFS:
+
+```
+cd ..
+hdfs dfs -copyFromLocal HiggsBounds-*.tar.gz /user/${LOGNAME}/NMSSM-Scan/zips/
+```
 
 ##HiggsSignals
 
-- Extract with `tar xvzf`
+- Extract with `tar xvzf HiggsSignals-1.4.0.tar.gz`
 
-- Compile by doing
+- Compile locally by doing
 
 ```
+cd HiggsSignals-*
+./configure
+make
 ```
 
-- Zip back up
+- Test it compiled correctly:
+
+```
+./HiggsSignals latestresults peak 2 part 3 1 example_data/mhmax/mhmax_
+```
+
+- Transfer the zip to HDFS:
+
+```
+cd ..
+hdfs dfs -copyFromLocal HiggsSignals-*.tar.gz /user/${LOGNAME}/NMSSM-Scan/zips/
+```
 
 ##Running scan program locally
 
@@ -111,6 +139,7 @@ See help with `./NMSSMScan.py -h`.
 ##Running scan program on HTCondor
 
 Do by running [submit_scan_condor_new.py](submit_scan_condor_new.py).
+NB make sure you are **not** in a `conda` environment.
 You will need to set several variables:
 
 - Number of parallel jobs, and number of points to cover per job
@@ -126,7 +155,7 @@ The defaults should be pretty sensible.
 
 Note that running this will create a local directory, `jobs_{JOB_DESC}`. [**WHY**]
 
-The controlling script run on HTCondor is [HTCondor/runScan_condor.sh](HTCondor/runScan_condor.sh).
+The controlling script run on HTCondor is [HTCondor/runScan_condor.sh](../HTCondor/runScan_condor.sh).
 In it, you should change:
 
 - Which additional programs to run (e.g. `doHiggsBounds`)
